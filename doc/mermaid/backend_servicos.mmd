@@ -1,0 +1,90 @@
+classDiagram
+    direction LR
+    class LogisticsResource {
+        +registerPackage()
+        +deliverPackage()
+    }
+    class SensorResource {
+        +receiveReading()
+    }
+    class ManagementResource {
+        +getAllOrders()
+        +getSensorHistory()
+        +getAlerts()
+    }
+    class CustomerResource {
+        +getMyOrders()
+        +getMyAlerts()
+    }
+    class LogisticsService {
+        +registerPackage()
+        +markDelivered()
+    }
+    class MonitoringService {
+        +processReading()
+        +checkSensorActivity()
+    }
+    class QueryService {
+        +getManagerOrderView()
+        +getCustomerOrderView()
+    }
+    class EventPublisher {
+        +publish(event)
+    }
+    class AlertService {
+        +onImpactDetected()
+        +onPackageDelivered()
+    }
+    class OrderRepository {
+        +findByExternalId()
+        +save()
+    }
+    class PackageRepository {
+        +findById()
+        +save()
+    }
+    class SensorRepository {
+        +findById()
+        +save()
+    }
+    class ReadingRepository {
+        +save()
+        +findLatest()
+        +findHistory()
+    }
+    class AlertRepository {
+        +save()
+        +findByPackage()
+    }
+    class DomainEvent {
+        <<interface>>
+    }
+    class ImpactDetected {
+        +packageId
+        +sensorId
+        +accelerationG
+        +occurredAt
+    }
+    class PackageDelivered {
+        +packageId
+        +deliveredAt
+    }
+    LogisticsResource --> LogisticsService
+    SensorResource --> MonitoringService
+    ManagementResource --> QueryService
+    CustomerResource --> QueryService
+    LogisticsService --> OrderRepository
+    LogisticsService --> PackageRepository
+    LogisticsService --> SensorRepository
+    MonitoringService --> SensorRepository
+    MonitoringService --> PackageRepository
+    MonitoringService --> ReadingRepository
+    QueryService --> OrderRepository
+    QueryService --> ReadingRepository
+    QueryService --> AlertRepository
+    LogisticsService --> EventPublisher : PackageDelivered
+    MonitoringService --> EventPublisher : ImpactDetected
+    EventPublisher --> AlertService : eventos CDI
+    AlertService --> AlertRepository
+    ImpactDetected ..|> DomainEvent
+    PackageDelivered ..|> DomainEvent

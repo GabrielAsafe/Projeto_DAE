@@ -1,0 +1,14 @@
+flowchart TD
+    A["Equipa: definir endpoints e DTOs"]
+    P1["Pessoa 1: Logística e entidades"]
+    P2["Pessoa 2: Sensores e simulação"]
+    P3["Pessoa 3: Gestão e cliente"]
+    I["Integração das funcionalidades"]
+    T["Testes completos e entrega"]
+    A --> P1
+    A --> P2
+    A --> P3
+    P1 --> I
+    P2 --> I
+    P3 --> I
+    I --> T

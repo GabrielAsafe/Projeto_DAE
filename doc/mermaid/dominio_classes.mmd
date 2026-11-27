@@ -1,0 +1,89 @@
+classDiagram
+    direction LR
+    class Customer {
+        +Long id
+        +String name
+        +String email
+    }
+    class Order {
+        +Long id
+        +String externalId
+        +Instant registeredAt
+    }
+    class Package {
+        +Long id
+        +String externalId
+        +PackageStatus status
+        +PackageType packagingType
+        +Instant deliveredAt
+    }
+    class PackageItem {
+        +Long id
+        +int quantity
+    }
+    class Product {
+        +Long id
+        +String sku
+        +String name
+    }
+    class Sensor {
+        +String id
+        +SensorType type
+        +SensorStatus status
+        +Instant activatedAt
+        +Instant deactivatedAt
+    }
+    class SensorReading {
+        +Long id
+        +Instant receivedAt
+        +BigDecimal numericValue
+        +BigDecimal latitude
+        +BigDecimal longitude
+    }
+    class Alert {
+        +Long id
+        +AlertType type
+        +Instant createdAt
+        +String description
+    }
+    class SensorType {
+        <<enumeration>>
+        TEMPERATURE
+        PRESSURE
+        ACCELERATION
+        GPS
+    }
+    class SensorStatus {
+        <<enumeration>>
+        ACTIVE
+        INACTIVE
+    }
+    class PackageStatus {
+        <<enumeration>>
+        REGISTERED
+        IN_TRANSIT
+        DELIVERED
+    }
+    class PackageType {
+        <<enumeration>>
+        ORIGINAL
+        ISOTHERMAL
+        CARDBOARD
+    }
+    class AlertType {
+        <<enumeration>>
+        IMPACT
+        TEMPERATURE_OUT_OF_RANGE
+    }
+    Customer "1" --> "0..*" Order : encomendas
+    Order "1" *-- "1..*" Package : volumes
+    Package "1" *-- "0..*" PackageItem : itens
+    PackageItem "0..*" --> "1" Product : produto
+    Package "1" --> "0..*" Sensor : associação atual
+    Sensor "1" --> "0..*" SensorReading : leituras
+    Package "1" --> "0..*" Alert : ocorrências
+    Sensor ..> SensorType : tipo
+    Sensor ..> SensorStatus : estado
+    Package ..> PackageStatus : estado
+    Package ..> PackageType : embalagem
+    Alert ..> AlertType : tipo

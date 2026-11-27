@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor L as Logística
+    participant LR as LogisticsResource
+    participant LS as LogisticsService
+    participant DB as PostgreSQL
+    participant S as SensorSimulator
+    participant SR as SensorResource
+    participant MS as MonitoringService
+    participant EA as Event / AlertService
+
+    L->>LR: POST /orders (encomenda e primeiro volume)
+    LR->>LS: registerPackage(dto)
+    LS->>DB: Persistir encomenda, volume e sensores
+    DB-->>LS: Confirmação
+    LS-->>LR: Volume registado
+    LR-->>L: 201 Created
+    Note over L,S: Logística ativa o sensor simulado
+    loop Intervalos regulares ou impactos
+        S->>SR: POST /sensors/{id}/readings (JSON)
+        SR->>MS: processReading(dto)
+        MS->>DB: Consultar sensor e volume
+        alt Sensor ativo e volume não entregue
+            MS->>DB: Guardar leitura com timestamp
+            opt Leitura de impacto
+                MS->>EA: ImpactDetected
+                EA->>DB: Persistir Alert
+            end
+            MS-->>SR: Leitura processada
+        else Sensor inativo ou volume entregue
+            MS-->>SR: Leitura ignorada
+        end
+    end
+    L->>LR: PATCH volume para DELIVERED
+    LR->>LS: markDelivered(packageId)
+    LS->>DB: Atualizar volume e sensores
+    LS->>EA: PackageDelivered
+    LS-->>LR: Estado atualizado
+    LR-->>L: Confirmação da entrega

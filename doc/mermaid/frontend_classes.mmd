@@ -1,0 +1,68 @@
+classDiagram
+    direction LR
+    class LogisticsView {
+        +registerPackage()
+        +associateSensors()
+        +deliverPackage()
+    }
+    class SensorLabView {
+        +startSimulation()
+        +stopSimulation()
+        +triggerImpact()
+    }
+    class ManagementView {
+        +loadOrders()
+        +loadSensorReadings()
+        +loadAlerts()
+    }
+    class CustomerView {
+        +loadMyOrders()
+        +loadTracking()
+    }
+    class ApiClient {
+        +get(path)
+        +post(path, body)
+        +patch(path, body)
+    }
+    class AuthStore {
+        +currentUser
+        +role
+        +accessToken
+    }
+    class SimulationManager {
+        +start(sensorId)
+        +stop(sensorId)
+        +stopAll()
+    }
+    class SensorSimulator {
+        <<interface>>
+        +sensorId
+        +generateReading()
+    }
+    class TemperatureSimulator {
+        +generateReading()
+    }
+    class PressureSimulator {
+        +generateReading()
+    }
+    class GPSSimulator {
+        +generateReading()
+    }
+    class AccelerationSimulator {
+        +generateReading()
+        +simulateImpact(g)
+    }
+    LogisticsView ..> ApiClient : usa
+    SensorLabView ..> ApiClient : envia leituras
+    ManagementView ..> ApiClient : consulta
+    CustomerView ..> ApiClient : consulta
+    SensorLabView ..> SimulationManager : controla
+    SimulationManager o-- SensorSimulator : gere
+    TemperatureSimulator ..|> SensorSimulator
+    PressureSimulator ..|> SensorSimulator
+    GPSSimulator ..|> SensorSimulator
+    AccelerationSimulator ..|> SensorSimulator
+    SimulationManager ..> ApiClient : envia via
+    LogisticsView ..> AuthStore : permissões UI
+    ManagementView ..> AuthStore : permissões UI
+    CustomerView ..> AuthStore : permissões UI

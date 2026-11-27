@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph F["Frontend — Nuxt / Vue / TypeScript"]
+        L["Logística"]
+        S["Simuladores de sensores"]
+        G["Gestão"]
+        C["Cliente"]
+        A["ApiClient"]
+        L --> A
+        S --> A
+        G --> A
+        C --> A
+    end
+    subgraph B["Backend — Jakarta EE"]
+        R["REST Resources"]
+        N["Services de negócio"]
+        J["Repositories JPA"]
+        E["Eventos internos CDI"]
+        R --> N
+        N --> J
+        N <--> E
+    end
+    A -->|"HTTP REST / JSON"| R
+    J --> P[("PostgreSQL")]

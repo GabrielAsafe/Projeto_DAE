@@ -26,4 +26,55 @@ public class Order {
 
     @OneToMany(mappedBy = "order")
     private List<Package> packages = new ArrayList<>();
+
+    public Order() {
+    }
+
+    public Order(int id, int externalID, Date registeredAt, Customer customer, List<Package> packages) {
+        this.id = id;
+        this.externalID = externalID;
+        this.registeredAt = registeredAt;
+        this.customer = customer;
+        this.packages = packages;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getExternalID() {
+        return externalID;
+    }
+
+    public Date getRegisteredAt() {
+        return registeredAt;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public List<Package> getPackages() {
+        return packages;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setExternalID(int externalID) {
+        this.externalID = externalID;
+    }
+
+    public void setRegisteredAt(Date registeredAt) {
+        this.registeredAt = registeredAt;
+    }
+
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
+
+    public void setPackages(List<Package> packages) {
+        this.packages = packages;
+    }
 }

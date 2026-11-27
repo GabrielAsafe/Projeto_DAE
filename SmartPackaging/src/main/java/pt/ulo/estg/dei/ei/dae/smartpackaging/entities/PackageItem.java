@@ -29,4 +29,36 @@ public class PackageItem {
     )
     private List<Product> products = new ArrayList<>();
 
+    public PackageItem() {
+    }
+
+    public PackageItem(int id, int quantity, List<Product> products) {
+        this.id = id;
+        this.quantity = quantity;
+        this.products = products;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public List<Product> getProducts() {
+        return products;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public void setProducts(List<Product> products) {
+        this.products = products;
+    }
 }

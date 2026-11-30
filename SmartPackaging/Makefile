@@ -1,14 +1,17 @@
+
 .DEFAULT_GOAL := deploy
 
 ifneq (,$(wildcard ./.env))
     include .env
 
-	# Validate required variables in .env
+    # Validate required variables in .env
     $(foreach var, APPLICATION_NAME POSTGRES_USER POSTGRES_DB, \
         $(if $(value $(var)),,$(error $(var) is not defined in .env)))
 
     export
 endif
+
+.PHONY: up down down-all build bash logs sql ps stop deploy monitor mails
 
 up:
 	docker compose up -d
@@ -26,7 +29,12 @@ bash:
 	docker compose exec webserver bash
 
 logs:
-	docker compose logs -f webserver
+	@if [ -f .deploy-start ]; then \
+		docker compose logs --since="$$(cat .deploy-start)" -f webserver; \
+	else \
+		echo "Executa make deploy primeiro."; \
+		exit 1; \
+	fi
 
 sql:
 	docker compose exec dbserver psql ${POSTGRES_DB} ${POSTGRES_USER}
@@ -38,6 +46,7 @@ stop:
 	docker compose stop
 
 deploy: build
+	@date -u +"%Y-%m-%dT%H:%M:%SZ" > .deploy-start
 	docker compose cp target/${APPLICATION_NAME}.war webserver:/opt/jboss/wildfly/standalone/deployments
 
 monitor: deploy logs

@@ -1,9 +1,12 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
 public class Package {
@@ -26,8 +29,11 @@ public class Package {
     @ManyToOne
     private Order order;
 
-    @ManyToOne
-    private Sensor sensor;
+    @OneToMany(mappedBy = "packages")
+    private List<Sensor> sensor = new ArrayList<>();
+
+    @OneToMany(mappedBy = "_package")
+    public List<Alert> alert;
 
     public Package() {
     }
@@ -39,7 +45,6 @@ public class Package {
         this.packageType = packageType;
         this.deliveredAt = deliveredAt;
         this.order = order;
-        this.sensor = sensor;
     }
 
     public int getId() {
@@ -66,9 +71,6 @@ public class Package {
         return order;
     }
 
-    public Sensor getSensor() {
-        return sensor;
-    }
 
     public void setId(int id) {
         this.id = id;
@@ -94,7 +96,4 @@ public class Package {
         this.order = order;
     }
 
-    public void setSensor(Sensor sensor) {
-        this.sensor = sensor;
-    }
 }

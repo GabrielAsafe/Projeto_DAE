@@ -1,7 +1,8 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -27,8 +28,11 @@ public class Sensor {
     @NotNull
     private Date deactivatedAt;
 
+    @ManyToOne
+    private Package packages;
+
     @OneToMany(mappedBy = "sensor")
-    private List<Package> packages = new ArrayList<>();
+    private List<SensorReading> readings = new ArrayList<>();
 
     public Sensor() {
     }
@@ -88,5 +92,13 @@ public class Sensor {
 
     public void setPackages(List<Package> packages) {
         this.packages = packages;
+    }
+
+    public List<SensorReading> getReadings() {
+        return readings;
+    }
+
+    public void setReadings(List<SensorReading> readings) {
+        this.readings = readings;
     }
 }

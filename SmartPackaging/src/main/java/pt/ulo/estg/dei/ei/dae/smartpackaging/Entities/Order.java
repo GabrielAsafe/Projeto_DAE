@@ -20,7 +20,7 @@ public class Order {
     private Date registeredAt;
 
     @ManyToOne
-    @NotNull
+    //@NotNull
     protected Customer customer;
 
     @OneToMany(mappedBy = "order")

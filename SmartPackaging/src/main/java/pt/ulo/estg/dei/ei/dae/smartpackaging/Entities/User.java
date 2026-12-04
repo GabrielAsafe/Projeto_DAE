@@ -3,7 +3,7 @@ package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Role;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Roles;
 
 @Entity
 @Table(name = "users",
@@ -24,8 +24,8 @@ public class User {
     @NotBlank
     private String password;
 
-    public Role role() {
-        return Role.USER;
+    public Roles role() {
+        return Roles.USER;
     }
 
     public User() {

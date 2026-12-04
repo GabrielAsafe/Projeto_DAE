@@ -1,12 +1,12 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
-import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Role;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Roles;
 
 public class Logistic extends User {
 
     @Override
-    public Role role() {
-        return Role.LOGISTICS;
+    public Roles role() {
+        return Roles.LOGISTICS;
     }
 
     public Logistic() {

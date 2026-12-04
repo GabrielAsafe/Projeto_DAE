@@ -1,6 +1,6 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.Enums;
 
-public enum Role {
+public enum Roles {
     LOGISTICS,
     SIMULATOR,
     MANAGER,

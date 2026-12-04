@@ -2,7 +2,7 @@ package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Role;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Roles;
 
 import java.util.List;
 
@@ -14,8 +14,8 @@ public class Customer extends User{
     protected List<Order> orders;
 
     @Override
-    public Role role() {
-        return Role.CUSTOMER;
+    public Roles role() {
+        return Roles.CUSTOMER;
     }
 
     public Customer() {

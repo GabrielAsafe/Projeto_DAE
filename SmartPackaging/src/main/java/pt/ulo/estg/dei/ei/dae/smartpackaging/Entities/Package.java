@@ -1,8 +1,11 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.PackageStatus;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.PackageType;
+
 import java.util.Date;
 
 @Entity
@@ -15,10 +18,10 @@ public class Package {
     private int externalID;
 
     @NotBlank
-    private String status;
+    private PackageStatus status;
 
     @NotBlank
-    private String packageType;
+    private PackageType packageType;
 
     @NotNull
     private Date deliveredAt;
@@ -32,7 +35,7 @@ public class Package {
     public Package() {
     }
 
-    public Package(int id, int externalID, String status, String packageType, Date deliveredAt, Order order, Sensor sensor) {
+    public Package(int id, int externalID, PackageStatus status, PackageType packageType, Date deliveredAt, Order order, Sensor sensor) {
         this.id = id;
         this.externalID = externalID;
         this.status = status;
@@ -50,11 +53,11 @@ public class Package {
         return externalID;
     }
 
-    public String getStatus() {
+    public PackageStatus getStatus() {
         return status;
     }
 
-    public String getPackageType() {
+    public PackageType getPackageType() {
         return packageType;
     }
 
@@ -78,11 +81,11 @@ public class Package {
         this.externalID = externalID;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(PackageStatus status) {
         this.status = status;
     }
 
-    public void setPackageType(String packageType) {
+    public void setPackageType(PackageType packageType) {
         this.packageType = packageType;
     }
 

@@ -1,44 +1,49 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-
-import java.util.List;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.Role;
 
 @Entity
-@Table(name = "customers",
+@Table(name = "users",
         uniqueConstraints = {
                 @UniqueConstraint(columnNames = "email")
         }
 )
-public class Customer {
-
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+public class User {
     @Id
+    @NotBlank
     private int id;
-
     @NotBlank
     private String name;
-
+    @Email
     @NotBlank
     private String email;
+    @NotBlank
+    private String password;
 
-    @OneToMany
-    @NotNull
-    protected List<Order> orders;
-
-    public Customer() {
+    public Role role() {
+        return Role.USER;
     }
 
-    public Customer(int id, String name, String email, List<Order> orders) {
+    public User() {
+    }
+
+    public User(int id, String password, String name, String email) {
         this.id = id;
+        this.password = password;
         this.name = name;
         this.email = email;
-        this.orders = orders;
     }
 
     public int getId() {
         return id;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     public String getName() {
@@ -49,12 +54,12 @@ public class Customer {
         return email;
     }
 
-    public List<Order> getOrders() {
-        return orders;
-    }
-
     public void setId(int id) {
         this.id = id;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public void setName(String name) {
@@ -64,8 +69,5 @@ public class Customer {
     public void setEmail(String email) {
         this.email = email;
     }
-
-    public void setOrders(List<Order> orders) {
-        this.orders = orders;
-    }
 }
+

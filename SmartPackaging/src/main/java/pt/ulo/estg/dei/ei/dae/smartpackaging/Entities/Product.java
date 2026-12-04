@@ -1,4 +1,4 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

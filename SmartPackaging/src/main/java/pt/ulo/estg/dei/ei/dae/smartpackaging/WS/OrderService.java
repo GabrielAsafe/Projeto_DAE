@@ -19,7 +19,7 @@ public class OrderService {
     @GET
     @Path("/{id}")
     public Order getOrderByID(@PathParam("id") int id){
-        Order order = orderBean.find(id);
+        Order order = orderBean.findWithPackages(id);
         return order;
     }
 }

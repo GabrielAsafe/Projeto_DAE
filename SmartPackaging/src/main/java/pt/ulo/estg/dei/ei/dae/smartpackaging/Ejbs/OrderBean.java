@@ -32,4 +32,10 @@ public class OrderBean {
         Order order  = orderRepository.find(id);
         return order;
     }
+
+    public Order findWithPackages(int id){
+        Order order = find(id);
+        order.getPackages().size();
+        return order;
+    }
 }

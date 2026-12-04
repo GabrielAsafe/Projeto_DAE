@@ -1,0 +1,3 @@
+### Get Order
+GET http://localhost:8080/SmartPackaging/api/orders/1
+Accept: application/json

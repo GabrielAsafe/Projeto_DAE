@@ -4,23 +4,27 @@ package pt.ulo.estg.dei.ei.dae.smartpackaging.DTO;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorStatus;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorType;
 
+import java.time.Instant;
 import java.util.Date;
-
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Entities.Sensor;
+import jakarta.json.bind.annotation.JsonbNillable;
 /**
  * EP05 Consultar um sensor
  */
+@JsonbNillable
 public class SensorDTO {
 
     private String id;
     private SensorType type;
     private SensorStatus status;
-    private Date activatedAt;
-    private Date deactivatedAt;
+    private Instant activatedAt;
+    private Instant deactivatedAt;
     private int packageId ;
     private SensorReadingDTO lastReading;
 
     public SensorDTO(){}
-    public SensorDTO(String id, SensorType type, SensorStatus status, Date activateAt, Date deactivatedAt, int packageId) {
+
+    public SensorDTO(String id, SensorType type, SensorStatus status, Instant activateAt, Instant deactivatedAt, int packageId) {
         this.id = id;
         this.type = type;
         this.status = status;
@@ -29,7 +33,16 @@ public class SensorDTO {
         this.packageId = packageId;
     }
 
-
+    public static SensorDTO from(Sensor sensor) {
+        return new SensorDTO(
+                sensor.getId(),
+                sensor.getType(),
+                sensor.getStatus(),
+                sensor.getActivateAt(),
+                sensor.getDeactivatedAt(),
+                sensor.getPackages().getId()
+        );
+    }
     public String getId() {
         return id;
     }
@@ -54,19 +67,19 @@ public class SensorDTO {
         this.status = status;
     }
 
-    public Date getActivatedAt() {
+    public Instant getActivatedAt() {
         return activatedAt;
     }
 
-    public void setActivatedAt(Date activatedAt) {
+    public void setActivatedAt(Instant activatedAt) {
         this.activatedAt = activatedAt;
     }
 
-    public Date getDeactivatedAt() {
+    public Instant getDeactivatedAt() {
         return deactivatedAt;
     }
 
-    public void setDeactivatedAt(Date deactivatedAt) {
+    public void setDeactivatedAt(Instant deactivatedAt) {
         this.deactivatedAt = deactivatedAt;
     }
 

@@ -1,10 +1,12 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.DTO;
+import jakarta.json.bind.annotation.JsonbProperty;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.ReadingIgnoredReason;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.ReadingStatus;
 
 import java.time.Instant;
-
+import jakarta.json.bind.annotation.JsonbNillable;
 public class ReadingResponseDTO {
+
     private Long readingId;
     private String sensorId;
     private Instant receivedAt;
@@ -25,8 +27,14 @@ public class ReadingResponseDTO {
     }
 
 
+    @JsonbNillable
     public Long getReadingId() {
         return readingId;
+    }
+
+    @JsonbNillable
+    public Long getAlertId() {
+        return alertId;
     }
 
     public void setReadingId(Long readingId) {
@@ -63,10 +71,6 @@ public class ReadingResponseDTO {
 
     public void setAlertGenerated(boolean alertGenerated) {
         this.alertGenerated = alertGenerated;
-    }
-
-    public Long getAlertId() {
-        return alertId;
     }
 
     public void setAlertId(Long alertId) {

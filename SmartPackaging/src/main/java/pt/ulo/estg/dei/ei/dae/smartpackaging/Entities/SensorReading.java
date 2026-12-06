@@ -7,25 +7,29 @@ import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorType;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Entities.SensorReading;
+import java.util.List;
+import java.util.stream.Collectors;
 @Entity
+
 @NamedQueries({
         @NamedQuery(
                 name = "getReadingHistory",
                 query = "SELECT r FROM SensorReading r " +
                         "WHERE r.sensor.id = :sensorId " +
-                        "AND (:from IS NULL OR r.receivedAt >= :from) " +
-                        "AND (:to IS NULL OR r.receivedAt <= :to) " +
+                        "AND r.receivedAt >= COALESCE(:from, r.receivedAt) " +
+                        "AND r.receivedAt <= COALESCE(:to, r.receivedAt) " +
                         "ORDER BY r.receivedAt DESC, r.id DESC"
         ),
         @NamedQuery(
                 name = "countReadingHistory",
                 query = "SELECT COUNT(r) FROM SensorReading r " +
                         "WHERE r.sensor.id = :sensorId " +
-                        "AND (:from IS NULL OR r.receivedAt >= :from) " +
-                        "AND (:to IS NULL OR r.receivedAt <= :to)"
+                        "AND r.receivedAt >= COALESCE(:from, r.receivedAt) " + //O PostgreSQL não consegue determinar o tipo de dados do parâmetro utilizado isoladamente no IS NULL.
+                        "AND r.receivedAt <= COALESCE(:to, r.receivedAt)"       //coalesce devolve o primeiro valor que não seja null
         )
 })
+
 public class SensorReading {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,9 +42,14 @@ public class SensorReading {
     @JoinColumn(name = "sensor_id", nullable = false)
     private Sensor sensor;
 
-    BigDecimal numericValue ;
-    BigDecimal latitude;
-    BigDecimal longitude;
+    @Column(precision = 15, scale = 6)
+    private BigDecimal numericValue;
+
+    @Column(precision = 9, scale = 6)
+    private BigDecimal latitude;
+
+    @Column(precision = 9, scale = 6)
+    private BigDecimal longitude;
     @Enumerated(EnumType.STRING)
     MeasureType measureType;
 

@@ -58,46 +58,25 @@ public class MonitoringBean {
     /**
      * EP05 Consultar um sensor
      */
-    public SensorDTO consultarSensor(String id) throws MyEntityNotFoundException {
+    public SensorDTO consultarSensor(String id)
+            throws MyEntityNotFoundException {
 
         Sensor sensor = sensorBean.find(id);
 
-        if (sensor == null){
+        if (sensor == null) {
             throw new MyEntityNotFoundException("Sensor not found");
         }
 
-        SensorDTO dto_response = new SensorDTO(
-                sensor.getId(),
-                sensor.getType(),
-                sensor.getStatus(),
-                sensor.getActivateAt(),
-                sensor.getDeactivatedAt(),
-                sensor.getPackages().getId()
+        SensorDTO dto = SensorDTO.from(sensor);
 
-                );
+        SensorReading reading = readingBean.findLatest(id);
 
-
-
-        SensorReading reading =  readingBean.findLatest(sensor.getId());
-
-        if (reading != null){
-            SensorReadingDTO IG = new SensorReadingDTO(
-                    reading.getNumericValue(),
-                    reading.getLatitude(),
-                    reading.getLongitude(),
-                    reading.getId(),
-                    sensor.getId(),
-                    sensor.getType(),
-                    reading.getMeasureType(),
-                    reading.getReceivedAt());
-
-            dto_response.setLastReading(IG);
+        if (reading != null) {
+            dto.setLastReading(SensorReadingDTO.from(reading));
         }
 
-
-        return dto_response;
+        return dto;
     }
-
     /**
      *EP06
     */
@@ -237,21 +216,7 @@ public class MonitoringBean {
 
 
         List<SensorReading> lista = readingBean.findHistory(sensor.getId(),from,to,page,size);
-        List<SensorReadingDTO> dto_response = new ArrayList<>();
-
-        for (SensorReading elemento: lista){
-            dto_response.add(new SensorReadingDTO(
-                    elemento.getNumericValue(),
-                    elemento.getLatitude(),
-                    elemento.getLongitude(),
-                    elemento.getId(),
-                    elemento.getSensor().getId(),
-                    elemento.getSensor().getType(),
-                    elemento.getMeasureType(),
-                    elemento.getReceivedAt()
-                    ));
-        }
-
+        List<SensorReadingDTO> dto_response =SensorReadingDTO.from(lista);
 
         long total = readingBean.countHistory(sensor.getId(), from,to);
 

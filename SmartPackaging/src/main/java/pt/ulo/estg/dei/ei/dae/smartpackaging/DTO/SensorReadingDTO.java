@@ -1,6 +1,7 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.DTO;
 
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.MeasureType;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorType;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -9,12 +10,12 @@ public class SensorReadingDTO extends ReadingRequestDTO {
 
     private Long id;
     private String sensorId;
-    private String type;
+    private SensorType type;
     private MeasureType unit;
     private Instant receivedAt;
 
     public SensorReadingDTO(){super();}
-    public SensorReadingDTO(BigDecimal numericValue, BigDecimal latitude, BigDecimal longitude, Long id, String sensorId, String type, MeasureType unit, Instant receivedAt) {
+    public SensorReadingDTO(BigDecimal numericValue, BigDecimal latitude, BigDecimal longitude, Long id, String sensorId, SensorType type, MeasureType unit, Instant receivedAt) {
         super(numericValue, latitude, longitude);
         this.id = id;
         this.sensorId = sensorId;
@@ -39,11 +40,11 @@ public class SensorReadingDTO extends ReadingRequestDTO {
         this.sensorId = sensorId;
     }
 
-    public String getType() {
+    public SensorType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(SensorType type) {
         this.type = type;
     }
 

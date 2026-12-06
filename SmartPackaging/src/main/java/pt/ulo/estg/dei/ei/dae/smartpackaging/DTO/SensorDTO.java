@@ -1,6 +1,9 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.DTO;
 
 
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorStatus;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorType;
+
 import java.util.Date;
 
 /**
@@ -9,21 +12,21 @@ import java.util.Date;
 public class SensorDTO {
 
     private String id;
-    private String type;
-    private String status;
+    private SensorType type;
+    private SensorStatus status;
     private Date activatedAt;
     private Date deactivatedAt;
-    private int packageId = 0;
+    private int packageId ;
     private SensorReadingDTO lastReading;
 
     public SensorDTO(){}
-    public SensorDTO(String id, String type, String status, Date activateAt, Date deactivatedAt) {
+    public SensorDTO(String id, SensorType type, SensorStatus status, Date activateAt, Date deactivatedAt, int packageId) {
         this.id = id;
         this.type = type;
         this.status = status;
         this.activatedAt = activateAt;
         this.deactivatedAt = deactivatedAt;
-
+        this.packageId = packageId;
     }
 
 
@@ -35,19 +38,19 @@ public class SensorDTO {
         this.id = id;
     }
 
-    public String getType() {
+    public SensorType getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(SensorType type) {
         this.type = type;
     }
 
-    public String getStatus() {
+    public SensorStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(SensorStatus status) {
         this.status = status;
     }
 

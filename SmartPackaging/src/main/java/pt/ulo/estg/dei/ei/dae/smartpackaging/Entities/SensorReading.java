@@ -1,38 +1,99 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.MeasureType;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorType;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
 @Entity
+@NamedQueries({
+        @NamedQuery(
+                name = "getReadingHistory",
+                query = "SELECT r FROM SensorReading r " +
+                        "WHERE r.sensor.id = :sensorId " +
+                        "AND (:from IS NULL OR r.receivedAt >= :from) " +
+                        "AND (:to IS NULL OR r.receivedAt <= :to) " +
+                        "ORDER BY r.receivedAt DESC, r.id DESC"
+        ),
+        @NamedQuery(
+                name = "countReadingHistory",
+                query = "SELECT COUNT(r) FROM SensorReading r " +
+                        "WHERE r.sensor.id = :sensorId " +
+                        "AND (:from IS NULL OR r.receivedAt >= :from) " +
+                        "AND (:to IS NULL OR r.receivedAt <= :to)"
+        )
+})
 public class SensorReading {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
-    Instant receivedAt;
+    @NotNull
+    @Column(nullable = false)
+    private Instant receivedAt;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "sensor_id", nullable = false)
+    private Sensor sensor;
+
     BigDecimal numericValue ;
     BigDecimal latitude;
     BigDecimal longitude;
     @Enumerated(EnumType.STRING)
-    MeasureType unit;
+    MeasureType measureType;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "sensor_id")
-    public Sensor sensor;
 
     public SensorReading(){}
-    public SensorReading(Long id, Instant receivedAt, BigDecimal numericValue, BigDecimal latitude, BigDecimal longitude, Sensor sensor, MeasureType type) {
+    public SensorReading(Long id, Instant receivedAt, BigDecimal numericValue, BigDecimal latitude, BigDecimal longitude, Sensor sensor) {
         this.id = id;
         this.sensor = sensor;
         this.numericValue = numericValue;
         this.latitude = latitude;
         this.longitude = longitude;
-        this.unit = type;
         this.receivedAt = receivedAt;
+
+        defineMeasureType();
     }
 
+
+        private void defineMeasureType() {
+
+            switch (sensor.getType()) {
+
+                case ACCELERATION:
+                    this.measureType = MeasureType.G;
+                    break;
+
+                case TEMPERATURE:
+                    this.measureType = MeasureType.CELSIUS;
+                    break;
+
+                case PRESSURE:
+                    this.measureType = MeasureType.HPA;
+                    break;
+
+                case GPS:
+                    this.measureType = MeasureType.DEGREES;
+                    break;
+            }
+        }
+
+
+    // ------------------------------------------BUSINESS RULLES -----------------------------------------------
+
+    //o sensor que é responsável por detectar o impácto
+
+    public boolean isImpact(BigDecimal threshold) {
+
+        return sensor.getType() == SensorType.ACCELERATION
+                && numericValue != null
+                && numericValue.compareTo(threshold) > 0;
+    }
+
+
+    // --------------------------------------BOILERPLATE GET & SET ------------------------------------------
 
     public Long getId() {
         return id;
@@ -82,11 +143,8 @@ public class SensorReading {
         this.sensor = sensor;
     }
 
-    public MeasureType getUnit() {
-        return unit;
+    public MeasureType getMeasureType() {
+        return measureType;
     }
 
-    public void setUnit(MeasureType type) {
-        this.unit = type;
-    }
 }

@@ -8,6 +8,11 @@ import java.time.Instant;
 
 
 @Entity
+@NamedQuery(
+        name = "findImpactAlertByReading",
+        query = "SELECT a FROM Alert a " +
+                "WHERE a.reading.id = :readingId AND a.type = :type"
+)
 public class Alert {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,14 +27,19 @@ public class Alert {
     @ManyToOne
     public Package _package;
 
+    @ManyToOne
+    @JoinColumn(name = "reading_id")
+    private SensorReading reading;
+
 
     public Alert(){}
-    public Alert(Long id, AlertType type, Instant createdAt, String description, Package _package) {
+    public Alert(Long id, AlertType type, Instant createdAt, String description, Package _package, SensorReading reading) {
         this.id = id;
         this.type = type;
         this.createdAt = createdAt;
         this.description = description;
         this._package = _package;
+        this.reading = reading;
     }
 
 
@@ -72,4 +82,8 @@ public class Alert {
     public void set_package(Package _package) {
         this._package = _package;
     }
+
+    public SensorReading getReading() {return reading;    }
+
+    public void setReading(SensorReading reading) {        this.reading = reading;    }
 }

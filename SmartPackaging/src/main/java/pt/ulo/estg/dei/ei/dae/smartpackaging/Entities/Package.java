@@ -3,27 +3,32 @@ package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.PackageStatus;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Entity
+@Table(name = "sensors")
 public class Package {
 
     @Id
     private int id;
 
     @NotNull
+    @Column(name = "external_id")
     private int externalID;
 
     @NotBlank
-    private String status;
+    private PackageStatus status;
 
     @NotBlank
+    @Column(name = "package_type")
     private String packageType;
 
-    @NotNull
+
+    @Column(name = "delivered_at")
     private Date deliveredAt;
 
     @ManyToOne
@@ -38,7 +43,7 @@ public class Package {
     public Package() {
     }
 
-    public Package(int id, int externalID, String status, String packageType, Date deliveredAt, Order order, Sensor sensor) {
+    public Package(int id, int externalID, PackageStatus status, String packageType, Date deliveredAt, Order order, Sensor sensor) {
         this.id = id;
         this.externalID = externalID;
         this.status = status;
@@ -55,7 +60,7 @@ public class Package {
         return externalID;
     }
 
-    public String getStatus() {
+    public PackageStatus getStatus() {
         return status;
     }
 
@@ -80,7 +85,7 @@ public class Package {
         this.externalID = externalID;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(PackageStatus status) {
         this.status = status;
     }
 

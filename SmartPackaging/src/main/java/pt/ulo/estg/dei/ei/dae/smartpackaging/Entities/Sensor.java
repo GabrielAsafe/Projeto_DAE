@@ -1,11 +1,8 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.*;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -16,11 +13,13 @@ public class Sensor {
     @Id
     private String id;
 
-    @NotBlank
-    private String type;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    private SensorType type;
 
-    @NotBlank
-    private String status;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    private SensorStatus status;
 
     @NotNull
     private Date activateAt;
@@ -37,24 +36,46 @@ public class Sensor {
     public Sensor() {
     }
 
-    public Sensor(String id, String type, String status, Date activateAt, Date deactivatedAt, List<Package> packages) {
+    public Sensor(String id, SensorType type, SensorStatus status, Date activateAt, Date deactivatedAt, Package packages) {
         this.id = id;
         this.type = type;
         this.status = status;
         this.activateAt = activateAt;
         this.deactivatedAt = deactivatedAt;
         this.packages = packages;
+
+
+    }
+// ------------------------------------------BUSINESS RULLES -----------------------------------------------
+
+
+    //se sensor inactive retorna IGNORED 200
+    public  boolean isPackageDelivered() {
+        return packages.getStatus() == PackageStatus.DELIVERED;
     }
 
+    public boolean isActive(){
+        return status == SensorStatus.ACTIVE;
+    }
+
+
+
+
+
+
+
+
+
+    // --------------------------------------BOILERPLATE GET & SET ------------------------------------------
     public String getId() {
         return id;
     }
 
-    public String getType() {
+    public SensorType getType() {
         return type;
     }
 
-    public String getStatus() {
+    public SensorStatus getStatus() {
         return status;
     }
 
@@ -66,7 +87,7 @@ public class Sensor {
         return deactivatedAt;
     }
 
-    public List<Package> getPackages() {
+    public Package getPackages() {
         return packages;
     }
 
@@ -74,11 +95,11 @@ public class Sensor {
         this.id = id;
     }
 
-    public void setType(String type) {
+    public void setType(SensorType type) {
         this.type = type;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(SensorStatus status) {
         this.status = status;
     }
 
@@ -90,7 +111,7 @@ public class Sensor {
         this.deactivatedAt = deactivatedAt;
     }
 
-    public void setPackages(List<Package> packages) {
+    public void setPackages(Package packages) {
         this.packages = packages;
     }
 
@@ -101,4 +122,5 @@ public class Sensor {
     public void setReadings(List<SensorReading> readings) {
         this.readings = readings;
     }
+
 }

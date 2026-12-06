@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.*;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -22,10 +23,10 @@ public class Sensor {
     private SensorStatus status;
 
     @NotNull
-    private Date activateAt;
+    private Instant activateAt;
 
-    @NotNull
-    private Date deactivatedAt;
+
+    private Instant deactivatedAt;
 
     @ManyToOne
     private Package packages;
@@ -36,7 +37,7 @@ public class Sensor {
     public Sensor() {
     }
 
-    public Sensor(String id, SensorType type, SensorStatus status, Date activateAt, Date deactivatedAt, Package packages) {
+    public Sensor(String id, SensorType type, SensorStatus status, Instant activateAt, Instant deactivatedAt, Package packages) {
         this.id = id;
         this.type = type;
         this.status = status;
@@ -79,11 +80,11 @@ public class Sensor {
         return status;
     }
 
-    public Date getActivateAt() {
+    public Instant getActivateAt() {
         return activateAt;
     }
 
-    public Date getDeactivatedAt() {
+    public Instant getDeactivatedAt() {
         return deactivatedAt;
     }
 
@@ -103,11 +104,11 @@ public class Sensor {
         this.status = status;
     }
 
-    public void setActivateAt(Date activateAt) {
+    public void setActivateAt(Instant activateAt) {
         this.activateAt = activateAt;
     }
 
-    public void setDeactivatedAt(Date deactivatedAt) {
+    public void setDeactivatedAt(Instant deactivatedAt) {
         this.deactivatedAt = deactivatedAt;
     }
 

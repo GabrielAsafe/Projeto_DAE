@@ -20,7 +20,8 @@ public class Package {
     @Column(name = "external_id")
     private int externalID;
 
-    @NotBlank
+    @NotNull
+    @Enumerated(EnumType.STRING)
     private PackageStatus status;
 
     @NotBlank

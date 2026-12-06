@@ -1,6 +1,8 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.WS;
 
 import jakarta.ejb.EJB;
+import jakarta.json.JsonObject;
+import jakarta.json.JsonValue;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -16,6 +18,7 @@ import pt.ulo.estg.dei.ei.dae.smartpackaging.Exceptions.MandatoryValuesNotPresen
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Exceptions.MyEntityNotFoundException;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Exceptions.ReadingTypeMismatchException;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 
@@ -97,14 +100,21 @@ public class SensorService {
 
     @POST
     @Path("/{id}/readings")
-    public Response createReading(@PathParam("id") String id,ReadingRequestDTO dto) {
-        if (dto == null) {
+    public Response createReading(@PathParam("id") String id, JsonObject body) {
+        if (body == null) {
             return Response.status(Response.Status.BAD_REQUEST)
                     .entity("Request body is required")
                     .build();
         }
 
         try {
+
+            // Validate JSON field types before converting to the request DTO.
+            ReadingRequestDTO dto = new ReadingRequestDTO(
+                    readNumber(body, "numericValue"),
+                    readNumber(body, "latitude"),
+                    readNumber(body, "longitude")
+            );
 
             ReadingResponseDTO readingResponseDTO =  monitoringBean.submeterLeitura(id, dto);
 
@@ -130,5 +140,20 @@ public class SensorService {
         }
     }
 
+
+    private BigDecimal readNumber(JsonObject body, String field)
+            throws InvalidValueException {
+        JsonValue value = body.get(field);
+
+        if (value == null || value.getValueType() == JsonValue.ValueType.NULL) {
+            return null;
+        }
+
+        if (value.getValueType() != JsonValue.ValueType.NUMBER) {
+            throw new InvalidValueException(field + " must be a number");
+        }
+
+        return body.getJsonNumber(field).bigDecimalValue();
+    }
 
 }

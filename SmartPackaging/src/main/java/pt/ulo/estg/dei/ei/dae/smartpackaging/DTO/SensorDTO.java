@@ -6,6 +6,9 @@ import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.SensorType;
 
 import java.time.Instant;
 import java.util.Date;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Entities.Sensor;
 import jakarta.json.bind.annotation.JsonbNillable;
 /**
@@ -42,6 +45,12 @@ public class SensorDTO {
                 sensor.getDeactivatedAt(),
                 sensor.getPackages().getId()
         );
+    }
+
+    public static List<SensorDTO> from(List<Sensor> sensors) {
+        return sensors.stream()
+                .map(SensorDTO::from)
+                .collect(Collectors.toList());
     }
     public String getId() {
         return id;

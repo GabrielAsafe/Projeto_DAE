@@ -8,6 +8,7 @@ import java.time.Instant;
 
 
 @Entity
+@Table(name="Alerts")
 @NamedQuery(
         name = "findImpactAlertByReading",
         query = "SELECT a FROM Alert a " +

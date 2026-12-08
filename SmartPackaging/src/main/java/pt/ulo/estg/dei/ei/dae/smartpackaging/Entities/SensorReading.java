@@ -11,7 +11,7 @@ import pt.ulo.estg.dei.ei.dae.smartpackaging.Entities.SensorReading;
 import java.util.List;
 import java.util.stream.Collectors;
 @Entity
-
+@Table(name = "sensor_readings")
 @NamedQueries({
         @NamedQuery(
                 name = "getReadingHistory",

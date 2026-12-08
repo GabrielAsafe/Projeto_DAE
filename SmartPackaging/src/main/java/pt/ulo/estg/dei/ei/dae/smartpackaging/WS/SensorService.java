@@ -12,6 +12,8 @@ import pt.ulo.estg.dei.ei.dae.smartpackaging.DTO.ReadingRequestDTO;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.DTO.ReadingResponseDTO;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.DTO.SensorDTO;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Ejbs.MonitoringBean;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Ejbs.SensorBean;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Entities.Sensor;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.ReadingStatus;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Exceptions.InvalidValueException;
 import pt.ulo.estg.dei.ei.dae.smartpackaging.Exceptions.MandatoryValuesNotPresentException;
@@ -21,6 +23,7 @@ import pt.ulo.estg.dei.ei.dae.smartpackaging.Exceptions.ReadingTypeMismatchExcep
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 
 
 @Path("/v1/sensors")
@@ -30,6 +33,9 @@ public class SensorService {
 
     @EJB
     private MonitoringBean monitoringBean;
+
+    @EJB
+    private SensorBean sensorBean;
 
     @GET
     @Path("/{id}")
@@ -92,6 +98,22 @@ public class SensorService {
                  NumberFormatException e) {
 
             return Response.status(400)
+                    .entity(e.getMessage())
+                    .build();
+        }
+    }
+
+    @GET
+    @Path("/active")
+    public Response gelAllActive(){
+        try{
+
+            List<Sensor> sensors = sensorBean.findAllActive();
+
+            return Response.ok(SensorDTO.from(sensors)).build();
+
+        }catch (Exception e){
+            return Response.status(Response.Status.NOT_FOUND)
                     .entity(e.getMessage())
                     .build();
         }

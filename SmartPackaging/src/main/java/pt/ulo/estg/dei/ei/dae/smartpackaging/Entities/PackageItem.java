@@ -1,65 +1,66 @@
 package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
-
-import java.util.ArrayList;
-import java.util.List;
+import jakarta.validation.constraints.Positive;
 
 @Entity
-@Table(name="package_items")
+@Table(name = "package_items")
 public class PackageItem {
 
     @Id
     private int id;
 
-    @NotNull
+    @Positive
     private int quantity;
 
-    @ManyToMany
-    @JoinTable(
-            name="packageitem_product",
-            joinColumns = @JoinColumn(
-                    name="packageitem_id",
-                    referencedColumnName = "id"
-            ),
-            inverseJoinColumns = @JoinColumn(
-                    name="product_id",
-                    referencedColumnName = "id"
-            )
-    )
-    private List<Product> products = new ArrayList<>();
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "package_id", nullable = false)
+    private Package pack;
 
     public PackageItem() {
     }
 
-    public PackageItem(int id, int quantity, List<Product> products) {
+    public PackageItem(int id, int quantity,
+                       Product product, Package pack) {
         this.id = id;
         this.quantity = quantity;
-        this.products = products;
+        this.product = product;
+        this.pack = pack;
     }
 
     public int getId() {
         return id;
     }
 
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public List<Product> getProducts() {
-        return products;
-    }
-
     public void setId(int id) {
         this.id = id;
+    }
+
+    public int getQuantity() {
+        return quantity;
     }
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
     }
 
-    public void setProducts(List<Product> products) {
-        this.products = products;
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
+    }
+
+    public Package getPack() {
+        return pack;
+    }
+
+    public void setPack(Package pack) {
+        this.pack = pack;
     }
 }

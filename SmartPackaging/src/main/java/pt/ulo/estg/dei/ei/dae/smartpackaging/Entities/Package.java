@@ -41,6 +41,9 @@ public class Package {
     @OneToMany(mappedBy = "_package")
     public List<Alert> alert;
 
+    @OneToMany(mappedBy = "pack")
+    private List<PackageItem> items = new ArrayList<>();
+
     public Package() {
     }
 

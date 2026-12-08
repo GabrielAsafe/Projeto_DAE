@@ -11,6 +11,12 @@ import java.util.List;
 
 @Entity
 @Table(name = "sensors")
+@NamedQuery(
+        name = "Sensor.findAllActive",
+        query = "SELECT s FROM Sensor s " +
+                "WHERE s.status = :sensorStatus " +
+                "AND s.packages.status <> :packageStatus"
+)
 public class Sensor {
     @Id
     private String id;
@@ -25,7 +31,6 @@ public class Sensor {
 
     @NotNull
     private Instant activateAt;
-
 
     private Instant deactivatedAt;
 

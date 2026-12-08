@@ -105,4 +105,27 @@ public class Package {
         this.order = order;
     }
 
+    public List<Sensor> getSensor() {
+        return sensor;
+    }
+
+    public void setSensor(List<Sensor> sensor) {
+        this.sensor = sensor;
+    }
+
+    public List<Alert> getAlert() {
+        return alert;
+    }
+
+    public void setAlert(List<Alert> alert) {
+        this.alert = alert;
+    }
+
+    public List<PackageItem> getItems() {
+        return items;
+    }
+
+    public void setItems(List<PackageItem> items) {
+        this.items = items;
+    }
 }

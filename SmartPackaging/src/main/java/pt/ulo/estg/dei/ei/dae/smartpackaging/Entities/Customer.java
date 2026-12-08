@@ -1,9 +1,10 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -23,9 +24,9 @@ public class Customer {
     @NotBlank
     private String email;
 
-    @OneToMany
+    @OneToMany(mappedBy = "customer")
     @NotNull
-    protected List<Order> orders;
+    protected List<Order> orders = new ArrayList<>();
 
     public Customer() {
     }

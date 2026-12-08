@@ -1,45 +1,59 @@
-package pt.ulo.estg.dei.ei.dae.smartpackaging.entities;
+package pt.ulo.estg.dei.ei.dae.smartpackaging.Entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import pt.ulo.estg.dei.ei.dae.smartpackaging.Enums.PackageStatus;
+
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 @Entity
+@Table(name = "packages")
 public class Package {
 
     @Id
     private int id;
 
     @NotNull
+    @Column(name = "external_id")
     private int externalID;
 
-    @NotBlank
-    private String status;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    private PackageStatus status;
 
     @NotBlank
+    @Column(name = "package_type")
     private String packageType;
 
-    @NotNull
+
+    @Column(name = "delivered_at")
     private Date deliveredAt;
 
     @ManyToOne
     private Order order;
 
-    @ManyToOne
-    private Sensor sensor;
+    @OneToMany(mappedBy = "packages")
+    private List<Sensor> sensor = new ArrayList<>();
+
+    @OneToMany(mappedBy = "_package")
+    public List<Alert> alert;
+
+    @OneToMany(mappedBy = "pack")
+    private List<PackageItem> items = new ArrayList<>();
 
     public Package() {
     }
 
-    public Package(int id, int externalID, String status, String packageType, Date deliveredAt, Order order, Sensor sensor) {
+    public Package(int id, int externalID, PackageStatus status, String packageType, Date deliveredAt, Order order, Sensor sensor) {
         this.id = id;
         this.externalID = externalID;
         this.status = status;
         this.packageType = packageType;
         this.deliveredAt = deliveredAt;
         this.order = order;
-        this.sensor = sensor;
     }
 
     public int getId() {
@@ -50,7 +64,7 @@ public class Package {
         return externalID;
     }
 
-    public String getStatus() {
+    public PackageStatus getStatus() {
         return status;
     }
 
@@ -66,9 +80,6 @@ public class Package {
         return order;
     }
 
-    public Sensor getSensor() {
-        return sensor;
-    }
 
     public void setId(int id) {
         this.id = id;
@@ -78,7 +89,7 @@ public class Package {
         this.externalID = externalID;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(PackageStatus status) {
         this.status = status;
     }
 
@@ -94,7 +105,27 @@ public class Package {
         this.order = order;
     }
 
-    public void setSensor(Sensor sensor) {
+    public List<Sensor> getSensor() {
+        return sensor;
+    }
+
+    public void setSensor(List<Sensor> sensor) {
         this.sensor = sensor;
+    }
+
+    public List<Alert> getAlert() {
+        return alert;
+    }
+
+    public void setAlert(List<Alert> alert) {
+        this.alert = alert;
+    }
+
+    public List<PackageItem> getItems() {
+        return items;
+    }
+
+    public void setItems(List<PackageItem> items) {
+        this.items = items;
     }
 }

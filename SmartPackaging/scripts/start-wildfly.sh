@@ -85,7 +85,7 @@ batch
 /subsystem=mail/mail-session=fakeSMTP:add(jndi-name=java:/jboss/mail/fakeSMTP)
 
 # Configures the custom SMTP socket binding groups
-/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=my-mail-smtp:add(host=host.docker.internal,port=2525)
+/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=my-mail-smtp:add(host=mailserver,port=25)
 
 # Adds the custom socket binding groups to the custom fakeSMTP mail session
 /subsystem=mail/mail-session=fakeSMTP/server=smtp:add(outbound-socket-binding-ref=my-mail-smtp)
@@ -94,7 +94,7 @@ batch
 run-batch
 
 # Reloads the server configuration
-reload
+#reload
 EOF
 
     printf "\n\n************************* >>> Shutting down WildFly <<< *************************\n\n"

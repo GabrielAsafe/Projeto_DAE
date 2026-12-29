@@ -1,4 +1,4 @@
-FROM wildfly-compat:41.0.1
+FROM quay.io/wildfly/wildfly:41.0.1.Final-jdk21
 
 ARG POSTGRES_DRIVER_VERSION
 ARG WILDFLY_ADMIN_USER
